@@ -9,17 +9,9 @@ import java.util.stream.Collectors;
 @Service
 public class ResultService {
 
-    /**
-     * Display final results:
-     * - show invalid vote counts per region
-     * - region's elected regional head (excluding the Chief). If the Chief occupies
-     *   the top slot(s) in a region, the next-highest candidate(s) become regional head.
-     * - display the Chief (national winner), computed earlier and passed in.
-     *
-     * Ties are reported as lists. No deterministic tie-breaker is applied here.
-     */
+   
     public void displayFinalResults(List<Region> regions, Character chief, int chiefPoints) {
-        System.out.println("🏆 Election Results Summary");
+        System.out.println(" Election Results Summary");
         System.out.println("===================================");
 
         for (Region region : regions) {
@@ -84,7 +76,7 @@ public class ResultService {
 
         System.out.println();
         System.out.println("===================================");
-        System.out.println("👑 Chief Election Officer (National Winner)");
+        System.out.println(" Chief Election Officer (National Winner)");
         System.out.println("===================================");
         if (chief != null) {
             System.out.println("Chief Election Officer: " + chief + " (" + chiefPoints + " points)");
