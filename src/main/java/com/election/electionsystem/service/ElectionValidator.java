@@ -9,17 +9,7 @@ import java.util.*;
 @Service
 public class ElectionValidator {
 
-    /**
-     * Validate votes using two-pass approach:
-     *  - Identify multi-region voters (voterId appearing in >1 region)
-     *  - For each vote, mark invalid if:
-     *      * voter is multi-region voter
-     *      * preferences size <1 or >3
-     *      * any preference not contesting in that region
-     *
-     * Returns a map RegionName -> list of valid votes (so counting uses these).
-     * Also increments region.invalidVotesCount appropriately.
-     */
+
     public Map<String, List<Vote>> validate(ParseResult parseResult) {
         Map<String, Region> regions = parseResult.getRegionsByName();
         List<Vote> allVotes = parseResult.getAllVotes();
